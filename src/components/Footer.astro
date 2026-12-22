@@ -1,0 +1,17 @@
+---
+// Build-time year: static sites bake this at build/deploy time, so it stays
+// current on every rebuild.
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <p>© {year} Özgür Uysal</p>
+</footer>
+
+<style>
+  footer p {
+    margin: 0;
+    color: var(--color-foreground-muted);
+    font-size: var(--text-small);
+  }
+</style>
