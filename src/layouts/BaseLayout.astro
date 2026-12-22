@@ -1,6 +1,8 @@
 ---
 import { Font } from "astro:assets";
 
+import Header from "../components/Header.astro";
+
 import "../styles/global.css";
 
 interface Props {
@@ -73,8 +75,8 @@ const structuredData = {
     <a href="#main" class="skip-link">
       Skip to content
     </a>
-    <!-- The Header (item 9) and Footer (item 10) components are wired in here
-         once they exist. -->
+    <Header />
+    <!-- The Footer (item 10) component is wired in here once it exists. -->
     <main id="main">
       <slot />
     </main>
