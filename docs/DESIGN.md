@@ -9,7 +9,6 @@ The visual identity should come from:
 - Careful alignment and spacing.
 - A restrained monochrome color palette.
 - Subtle interaction details.
-- Elegant page transitions.
 
 Avoid unnecessary visual elements and decorative treatments.
 
@@ -81,7 +80,7 @@ Avoid unnecessary visual elements and decorative treatments.
 
 ## 8. Page Transitions
 
-Use native cross-document View Transitions.
+The initial release is a single content page and does not use page transitions. If future releases add pages (e.g., a blog), use native cross-document View Transitions.
 
 The desired effect:
 - Subtle, elegant cross-fade.
@@ -99,7 +98,6 @@ Fine-tune timing and movement during implementation.
 - Preserve its original proportions and colors.
 - Adjust its displayed size to achieve a balanced header.
 - Logo links to the homepage.
-- Navigation links appear on the right.
 - Header uses the shared 640px container.
 - Header is not sticky or fixed; it scrolls naturally with the page.
 
