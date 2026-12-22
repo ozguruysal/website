@@ -2,7 +2,7 @@
 
 Source code for the personal website of Özgür Uysal.
 
-Built with [Astro](https://astro.build), TypeScript, and plain CSS. The project specifications live in `SPEC.md`, `DESIGN.md`, and `TECHNICAL.md`.
+Built with [Astro](https://astro.build), TypeScript, and plain CSS. The project specifications live in `docs/` (`SPEC.md`, `DESIGN.md`, and `TECHNICAL.md`).
 
 ## Requirements
 

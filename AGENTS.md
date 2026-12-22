@@ -14,9 +14,9 @@ The goal is to build a minimal, fast, accessible, typography-focused website usi
 
 Before making any changes, read:
 
-- `SPEC.md` — Product scope, content, pages, and functionality.
-- `DESIGN.md` — Visual direction, design decisions, and interaction principles.
-- `TECHNICAL.md` — Technology stack, architecture, tooling, and deployment.
+- `docs/SPEC.md` — Product scope, content, pages, and functionality.
+- `docs/DESIGN.md` — Visual direction, design decisions, and interaction principles.
+- `docs/TECHNICAL.md` — Technology stack, architecture, tooling, and deployment.
 
 Treat these documents as the source of truth.
 

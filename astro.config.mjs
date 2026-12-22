@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	// Static site generation; stated explicitly per TECHNICAL.md.
+	// Static site generation; stated explicitly per docs/TECHNICAL.md.
 	output: 'static',
 
 	// NOTE: `site` is intentionally omitted until the production URL decision
