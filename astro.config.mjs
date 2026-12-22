@@ -10,9 +10,9 @@ export default defineConfig({
   // for prose content. `true` keeps standard HTML semantics plus minification.
   compressHTML: true,
 
-  // NOTE: `site` is intentionally omitted until the production URL decision
-  // is made — it is required for canonical URLs, Open Graph metadata, and
-  // the sitemap (see IMPLEMENTATION.md, items 8 and 15).
+  // Production URL — powers canonical URLs and Open Graph metadata here, and
+  // the sitemap (item 15).
+  site: "https://ozguruys.al",
 
   // Self-hosted Manrope (variable font, latin + latin-ext subsets) via the
   // Astro Fonts API. Files are vendored in src/assets/fonts/ with the OFL

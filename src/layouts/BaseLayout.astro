@@ -1,0 +1,113 @@
+---
+import { Font } from "astro:assets";
+
+import "../styles/global.css";
+
+interface Props {
+  /**
+   * Page-specific title, composed as `${title} — Özgür Uysal`.
+   * Omit for the home page, which uses the full default title.
+   */
+  title?: string;
+  /** Meta description for the page. */
+  description: string;
+}
+
+const { title, description } = Astro.props;
+
+const siteName = "Özgür Uysal";
+const fullTitle = title
+  ? `${title} — ${siteName}`
+  : `${siteName} — Senior Frontend Engineer`;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+// TODO (og:image): add og:image / twitter:image once a 1200×630 social image
+// asset exists — tracked in IMPLEMENTATION.md under "Decisions pending".
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      name: siteName,
+      jobTitle: "Senior Frontend Engineer",
+      url: "https://ozguruys.al",
+      sameAs: [
+        "https://www.linkedin.com/in/ozgur-uysal",
+        "https://github.com/ozguruysal",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      name: siteName,
+      url: "https://ozguruys.al",
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <!-- Mirrors --color-background (oklch(22% 0 0)); meta attributes cannot
+         reference CSS variables, so the value is hardcoded. -->
+    <meta name="theme-color" content="#1b1b1b" />
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <Font cssVariable="--font-sans" preload />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    ></script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">
+      Skip to content
+    </a>
+    <!-- The Header (item 9) and Footer (item 10) components are wired in here
+         once they exist. -->
+    <main id="main">
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style>
+  /* Visually hidden until focused (keyboard users), then revealed at the
+     top-left of the viewport. */
+  .skip-link {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip-link:focus-visible {
+    position: fixed;
+    top: var(--space-sm);
+    left: var(--page-gutter);
+    z-index: 10;
+    width: auto;
+    height: auto;
+    padding: var(--space-2xs) var(--space-xs);
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    background: var(--color-background);
+    color: var(--color-link);
+  }
+</style>
