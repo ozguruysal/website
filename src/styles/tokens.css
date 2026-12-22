@@ -1,0 +1,46 @@
+/**
+ * Design tokens — the single source of design values.
+ *
+ * Naming is semantic and purpose-based. Colors use oklch() and are
+ * strictly monochrome (zero chroma). Dark-theme values live on :root;
+ * a future light theme will override these same semantic names under
+ * its own selector, without any component styles changing.
+ */
+
+:root {
+  /* Colors — dark theme */
+  --color-background: oklch(22% 0 0);
+  --color-foreground: oklch(93% 0 0);
+  --color-foreground-muted: oklch(66% 0 0);
+  --color-foreground-bright: oklch(98% 0 0);
+  --color-focus: oklch(93% 0 0);
+
+  /* Spacing scale */
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  /* Spacing — purpose aliases */
+  --space-section: clamp(3rem, 6vw, 5rem);
+  --page-gutter: clamp(1.5rem, 5vw, 2.5rem);
+  --content-width: 640px;
+
+  /* Typography — sizes */
+  --text-h1: clamp(1.75rem, 1.5rem + 1.5vw, 2.5rem);
+  --text-h2: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-body: clamp(1rem, 0.95rem + 0.35vw, 1.125rem);
+  --text-small: 0.875rem;
+
+  /* Typography — leading */
+  --leading-tight: 1.2;
+  --leading-normal: 1.6;
+
+  /* Typography — weights */
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+}
