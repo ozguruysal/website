@@ -10,9 +10,10 @@
 :root {
   /* Colors — dark theme */
   --color-background: oklch(22% 0 0);
-  --color-foreground: oklch(93% 0 0);
+  --color-foreground: oklch(90% 0 0);
   --color-foreground-muted: oklch(66% 0 0);
-  --color-foreground-bright: oklch(98% 0 0);
+  --color-link: oklch(95% 0 0);
+  --color-link-hover: oklch(100% 0 0);
   --color-focus: oklch(93% 0 0);
 
   /* Spacing scale */
@@ -32,7 +33,7 @@
   /* Typography — sizes */
   --text-h1: clamp(1.75rem, 1.5rem + 1.5vw, 2.5rem);
   --text-h2: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
-  --text-body: clamp(1rem, 0.95rem + 0.35vw, 1.125rem);
+  --text-body: 1rem;
   --text-small: 0.875rem;
 
   /* Typography — leading */
