@@ -11,9 +11,9 @@ Built with [Astro](https://astro.build), TypeScript, and plain CSS. The project 
 
 ## Scripts
 
-| Script | Purpose |
-| --- | --- |
-| `dev` | Start the development server. |
-| `build` | Generate the production site. |
+| Script    | Purpose                               |
+| --------- | ------------------------------------- |
+| `dev`     | Start the development server.         |
+| `build`   | Generate the production site.         |
 | `preview` | Preview the production build locally. |
-| `check` | Run Astro and TypeScript checks. |
+| `check`   | Run Astro and TypeScript checks.      |

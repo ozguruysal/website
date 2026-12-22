@@ -1,0 +1,13 @@
+# build output
+dist/
+
+# generated types
+.astro/
+
+# lockfile
+pnpm-lock.yaml
+
+# hand-maintained documents
+AGENTS.md
+IMPLEMENTATION.md
+docs/*.md

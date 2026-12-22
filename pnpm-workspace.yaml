@@ -1,6 +1,17 @@
 minimumReleaseAgeExclude:
-  - '@astrojs/internal-helpers@0.14.1'
-  - '@astrojs/markdown-satteri@0.5.1'
-  - '@astrojs/runtime@0.1.5'
-  - '@astrojs/vite-plugin-astro@0.1.8'
+  - "@astrojs/internal-helpers@0.14.1"
+  - "@astrojs/markdown-satteri@0.5.1"
+  - "@astrojs/runtime@0.1.5"
+  - "@astrojs/vite-plugin-astro@0.1.8"
   - astro@7.5.3
+  - "@typescript-eslint/eslint-plugin@8.77.0"
+  - "@typescript-eslint/parser@8.77.0"
+  - "@typescript-eslint/project-service@8.77.0"
+  - "@typescript-eslint/scope-manager@8.77.0"
+  - "@typescript-eslint/tsconfig-utils@8.77.0"
+  - "@typescript-eslint/type-utils@8.77.0"
+  - "@typescript-eslint/types@8.77.0"
+  - "@typescript-eslint/typescript-estree@8.77.0"
+  - "@typescript-eslint/utils@8.77.0"
+  - "@typescript-eslint/visitor-keys@8.77.0"
+  - typescript-eslint@8.77.0
