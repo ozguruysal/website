@@ -77,7 +77,7 @@ Use plain CSS without Tailwind or other CSS frameworks.
 Separate global styles into dedicated files:
 
 - `tokens.css`: Design tokens, including colors, spacing, and typography variables.
-- `reset.css`: CSS reset and normalization.
+- `reset.css`: CSS reset and normalization (vendored from modern-normalize v3.0.1 — copied by hand, no npm dependency).
 - `typography.css`: Font definitions and global typography styles.
 - `global.css`: Global layout and base styles.
 
