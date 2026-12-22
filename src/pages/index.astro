@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout description="Senior Frontend Engineer with 12+ years of experience in web development, based in Antalya, Turkey.">
+  <h1 class="visually-hidden">Özgür Uysal</h1>
   <p>
     I'm <strong>Özgür Uysal</strong>, a <strong>frontend engineer</strong> with{" "}
     <strong>12+ years of experience</strong> in web development. I started out
@@ -27,3 +28,19 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <a href="/about">About me →</a>
   </p>
 </BaseLayout>
+
+<style>
+  /* Screen-reader-only heading: keeps the page's h1 semantics without
+     altering the visible layout, which leads with the intro paragraph. */
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

@@ -23,17 +23,15 @@ The homepage should provide a concise introduction and links to the most relevan
 
 ### Content
 
-# Özgür Uysal
-
-**Senior Frontend Engineer**
-
-I'm a frontend engineer with 12+ years of experience in web development. I started out combining design and frontend development, gradually shifting my focus towards software engineering.
+I'm **Özgür Uysal**, a **frontend engineer** with **12+ years of experience** in web development. I started out combining design and frontend development, gradually shifting my focus towards software engineering.
 
 Based in Antalya, Turkey.
 
 [LinkedIn] · [GitHub]
 
 [About me →]
+
+The name "Özgür Uysal" is also present as a visually hidden `<h1>` — screen-reader semantics without altering the visible layout, which leads with the intro paragraph.
 
 ### Requirements
 
