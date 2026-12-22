@@ -14,9 +14,15 @@ interface Props {
   title?: string;
   /** Meta description for the page. */
   description: string;
+  /**
+   * Marks error/utility pages (the 404 page): skips canonical and social
+   * metadata and emits a robots noindex tag. The HTTP 404 status itself is
+   * host-dependent; the meta is a portable safeguard.
+   */
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 
 const siteName = "Özgür Uysal";
 const fullTitle = title
@@ -55,17 +61,22 @@ const structuredData = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <!-- Mirrors --color-background (oklch(22% 0 0)); meta attributes cannot
          reference CSS variables, so the value is hardcoded. -->
     <meta name="theme-color" content="#1b1b1b" />
-    <link rel="canonical" href={canonicalURL} />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalURL} />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    {!noindex && (
+      <>
+        <link rel="canonical" href={canonicalURL} />
+        <meta property="og:title" content={fullTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonicalURL} />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content={fullTitle} />
+        <meta name="twitter:description" content={description} />
+      </>
+    )}
     <Font cssVariable="--font-sans" preload />
     <script
       type="application/ld+json"
