@@ -1,0 +1,43 @@
+/*
+ * Typography — global typography styles.
+ *
+ * Font family comes from the Astro Fonts API: the `--font-sans` CSS variable
+ * (with its optimized metric-matched fallback) is configured in
+ * astro.config.mjs and emitted by the <Font /> component — no @font-face
+ * rules live here.
+ */
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+}
+
+h1,
+h2 {
+  line-height: var(--leading-tight);
+  margin-block-end: var(--space-sm);
+}
+
+h1 {
+  font-size: var(--text-h1);
+  font-weight: var(--weight-semibold);
+}
+
+h2 {
+  font-size: var(--text-h2);
+  font-weight: var(--weight-medium);
+}
+
+p {
+  margin-block-end: var(--space-sm);
+}
+
+strong {
+  font-weight: var(--weight-semibold);
+}
+
+small {
+  font-size: var(--text-small);
+}

@@ -40,7 +40,7 @@
   --leading-normal: 1.6;
 
   /* Typography — weights */
-  --font-regular: 400;
-  --font-medium: 500;
-  --font-semibold: 600;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
 }

@@ -2,6 +2,7 @@
 
 @import "./tokens.css";
 @import "./reset.css";
+@import "./typography.css";
 
 /*
  * Layout — shared 640px column and sticky-footer page structure.
