@@ -5,6 +5,11 @@ export default defineConfig({
   // Static site generation; stated explicitly per docs/TECHNICAL.md.
   output: "static",
 
+  // HTML-aware whitespace compression. Astro 7 defaults to JSX rules, which
+  // strip newline-adjacent spaces between text and inline elements — a trap
+  // for prose content. `true` keeps standard HTML semantics plus minification.
+  compressHTML: true,
+
   // NOTE: `site` is intentionally omitted until the production URL decision
   // is made — it is required for canonical URLs, Open Graph metadata, and
   // the sitemap (see IMPLEMENTATION.md, items 8 and 15).
