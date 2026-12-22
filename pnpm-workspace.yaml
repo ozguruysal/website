@@ -1,0 +1,6 @@
+minimumReleaseAgeExclude:
+  - '@astrojs/internal-helpers@0.14.1'
+  - '@astrojs/markdown-satteri@0.5.1'
+  - '@astrojs/runtime@0.1.5'
+  - '@astrojs/vite-plugin-astro@0.1.8'
+  - astro@7.5.3
