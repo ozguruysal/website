@@ -23,7 +23,10 @@ header,
 main,
 footer {
   width: 100%;
-  max-width: var(--content-width);
+  /* box-sizing is border-box, so max-width includes the inline padding —
+     add the gutters back to keep the content column at exactly
+     --content-width (640px of text, gutters outside). */
+  max-width: calc(var(--content-width) + 2 * var(--page-gutter));
   margin-inline: auto;
   padding-inline: var(--page-gutter);
 }
