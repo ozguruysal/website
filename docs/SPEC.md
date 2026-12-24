@@ -18,23 +18,30 @@ A blog may be introduced in the future but is outside the scope of the first ite
 
 ## 3. Home page
 
-The homepage should provide a concise introduction and links to the most relevant profiles and additional information.
+The homepage should provide a concise introduction, a summary of the professional background, and links to the most relevant profiles.
 
 ### Content
 
-I'm **Özgür Uysal**, a **frontend engineer** with **12+ years of experience** in web development. I started out combining design and frontend development, gradually shifting my focus towards software engineering.
+I'm **Özgür Uysal**, a **frontend engineer** with **12+ years of experience** in web development.
 
-Based in Antalya, Turkey.
+I started out combining design and frontend development, gradually shifting my focus towards software engineering.
 
-[LinkedIn] · [GitHub]
+These days, my work revolves around frontend architecture, reusable components, and design systems. Most recently, I spent over three years at [Hygraph GmbH](https://hygraph.com) — first leading a design system from the ground up, then working on Hygraph Studio, where I focused on product features, performance, and UX.
+
+I enjoy complex frontend problems, new technology, and finding practical solutions to everyday engineering challenges. Outside of work: gaming, experimenting with local AI models, and playing guitar. 🎸
+
+The page closes with a three-column row of profile links — LinkedIn, GitHub, and X (@_ozguruysal) — each with a brand icon on the left.
+
+The opening line is set larger than body text — a subtitle-style lead.
+
+The years-of-experience figure is computed at build time (current year − career start year, 2014), so it increments automatically on each rebuild.
 
 The name "Özgür Uysal" is also present as a visually hidden `<h1>` — screen-reader semantics without altering the visible layout, which leads with the intro paragraph.
 
 ### Requirements
 
 - Display the professional title and introduction prominently.
-- Include location information.
-- Provide links to LinkedIn and GitHub.
+- Provide links to LinkedIn, GitHub, and X.
 - Do not include an email address, contact form, résumé link, portfolio projects, or technology lists.
 
 ## 4. Navigation
@@ -50,7 +57,7 @@ Display a minimal copyright notice with the current year. No additional social l
 ## 6. External links
 
 - External links must be visually distinguishable from internal navigation.
-- Display an external-link icon alongside every external link.
+- Display an external-link icon alongside every external link; the three-column profile-link row is the exception — those links display brand icons, with the external-link arrow revealed on hover.
 - Open external links in a new tab.
 - Internal links should open in the same tab.
 

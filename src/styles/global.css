@@ -54,7 +54,8 @@ footer {
 
 a {
   color: var(--color-link);
-  text-decoration: underline dotted var(--color-foreground-muted);
+  font-weight: var(--weight-bold);
+  text-decoration: underline dotted var(--color-link-underline);
   text-underline-offset: 2px;
   transition: color 150ms ease;
 }

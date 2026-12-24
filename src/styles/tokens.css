@@ -12,9 +12,17 @@
   --color-background: oklch(22% 0 0);
   --color-foreground: oklch(90% 0 0);
   --color-foreground-muted: oklch(66% 0 0);
-  --color-link: oklch(95% 0 0);
+  --color-link: oklch(98% 0 0);
   --color-link-hover: oklch(100% 0 0);
   --color-focus: oklch(93% 0 0);
+  /* Hairline separators — subtle rules against the dark background. */
+  --color-border: oklch(38% 0 0);
+  /* Dotted underline for regular (prose) links. */
+  --color-link-underline: oklch(78% 0 0);
+  /* Hover tint for interactive cells (profile link row). */
+  --color-background-hover: oklch(25% 0 0);
+  /* Classic link treatment, preserved for the profile link row. */
+  --color-link-classic: oklch(95% 0 0);
 
   /* Spacing scale */
   --space-2xs: 0.5rem;
@@ -33,15 +41,18 @@
   /* Typography — sizes */
   --text-h1: clamp(1.75rem, 1.5rem + 1.5vw, 2.5rem);
   --text-h2: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-lead: clamp(1.375rem, 1.25rem + 0.75vw, 1.75rem);
   --text-body: 1rem;
   --text-small: 0.875rem;
 
   /* Typography — leading */
   --leading-tight: 1.2;
-  --leading-normal: 1.6;
+  --leading-snug: 1.6;
+  --leading-normal: 1.75;
 
   /* Typography — weights */
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
+  --weight-bold: 700;
 }

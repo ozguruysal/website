@@ -31,6 +31,7 @@ Avoid unnecessary visual elements and decorative treatments.
 - No decorative display fonts or secondary monospace fonts.
 - Use semantic tokens for font families, sizes, weights, and line heights.
 - Use fluid typography with CSS `clamp()` where appropriate.
+- The homepage opens with a subtitle-style lead line — `--text-lead` size with slightly tighter leading (`--leading-snug`).
 - Ensure comfortable readability on mobile devices.
 
 ## 4. Layout and Content Width
@@ -62,8 +63,9 @@ Avoid unnecessary visual elements and decorative treatments.
 
 ### Default links
 - Links must have a visible dotted underline by default.
+- Regular (prose) links are bold, with a dotted underline lighter than the muted foreground.
 - Use monochrome styling.
-- External links must display a small external-link icon.
+- External links must display a small external-link icon (the profile-link row is the exception — see below).
 - Internal navigation links must not display the external-link icon.
 
 ### Hover
@@ -77,6 +79,14 @@ Avoid unnecessary visual elements and decorative treatments.
 - Use sharp corners without rounded edges.
 - Ensure sufficient contrast against the dark background.
 - Apply consistently to all interactive elements.
+
+### Profile link row
+- The homepage closes with a three-column row of profile links (LinkedIn, GitHub, X).
+- Each link is centered within its column and shows its brand icon (Simple Icons, CC0) on the left.
+- The row keeps the classic link treatment — regular weight and muted underline — while the prose default leads with the heavier style.
+- Subtle monochrome hairlines frame the row: a top and bottom rule — with extra margin before and after the links — and vertical rules between columns, using a dedicated `--color-border` token.
+- On hover, a cell's background lightens slightly (`--color-background-hover` token), the text brightens, and the external-link arrow fades in — the arrow's space is always reserved, so nothing shifts on hover.
+- On narrow screens the columns stack vertically and the vertical rules become horizontal.
 
 ## 8. Page Transitions
 
@@ -104,6 +114,7 @@ Fine-tune timing and movement during implementation.
 ## 10. Footer
 
 - Use the same centered 640px container.
+- The copyright line is center-aligned.
 - Keep typography understated.
 - No decorative divider by default.
 - Use a sticky page-layout footer:
@@ -116,7 +127,8 @@ Fine-tune timing and movement during implementation.
 - No personal photographs.
 - No illustrations.
 - No decorative graphics.
-- No unnecessary icons.
+- No unnecessary icons — brand icons on the profile link row are functional identifiers, not decoration.
+- Hairline separators are structural, not decorative.
 - No gradients or decorative visual effects.
 
 The design should rely on typography, spacing, alignment, and subtle interactions.
