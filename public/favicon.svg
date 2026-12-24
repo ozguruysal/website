@@ -1,0 +1,16 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .mark {
+      fill: #1b1b1b;
+    }
+    @media (prefers-color-scheme: dark) {
+      .mark {
+        fill: #fff;
+      }
+    }
+  </style>
+  <path
+    class="mark"
+    d="M23 16C23 12.134 19.866 9 16 9C12.134 9 9 12.134 9 16C9 19.866 12.134 23 16 23V32C7.16344 32 0 24.8366 0 16C3.86555e-07 7.16344 7.16344 3.8658e-07 16 0C24.8366 0 32 7.16344 32 16C32 24.8366 24.8366 32 16 32V23C19.866 23 23 19.866 23 16Z"
+  />
+</svg>

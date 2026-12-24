@@ -76,7 +76,7 @@ Provide a minimal custom 404 page containing a short message and a link back to 
 ## 9. Acceptance criteria
 
 - All routes (Home and 404) work correctly.
-- The existing logo and favicon are reused.
+- The existing logo is reused. The favicon is an SVG served from `public/favicon.svg`.
 - External links display the appropriate icon and open in a new tab.
 - All content is readable and usable on mobile and desktop.
 - No email address, contact form, blog section, or unnecessary portfolio elements are introduced in the first iteration.

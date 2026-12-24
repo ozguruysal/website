@@ -1,4 +1,5 @@
 import { defineConfig, fontProviders } from "astro/config";
+import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
@@ -13,6 +14,13 @@ export default defineConfig({
   // Production URL — powers canonical URLs and Open Graph metadata here, and
   // the sitemap (item 15).
   site: "https://ozguruys.al",
+
+  integrations: [
+    sitemap({
+      // The 404 page is noindex — keep it out of the sitemap.
+      filter: (page) => !page.includes("/404"),
+    }),
+  ],
 
   // Self-hosted Manrope (variable font, latin + latin-ext subsets) via the
   // Astro Fonts API. Files are vendored in src/assets/fonts/ with the OFL

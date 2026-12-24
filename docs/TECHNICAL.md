@@ -135,7 +135,7 @@ Do not include RSS or `llms.txt` in the initial release.
 
 - Put static files that should be served unchanged in `public/`.
 - Put assets that benefit from Astro's build-time processing in `src/assets/`.
-- Reuse the existing SVG logo and favicon from the repository.
+- Reuse the existing SVG logo from the repository; serve the favicon as an SVG from `public/`.
 - Preserve the existing logo's proportions and colors.
 - Do not introduce an asset-management library.
 
