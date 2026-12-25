@@ -2,6 +2,54 @@
 import { Picture } from "astro:assets";
 
 import heroBase from "../assets/img/hero-base-no-flag.png";
+
+// Flag cloth geometry in scene coordinates (merged in src/assets/img/flag.svg):
+// flat 63.855 × 42.57 (2:3) rectangle, hoist against the pole, y 153–195.57.
+// The wave slices the cloth into vertical strips: each strip translates on a
+// phase-shifted sine and is skewed by the finite difference to its neighbour
+// (sin + cos terms), so the outline stays one continuous rippling curve
+// instead of stepped slices. Amplitude grows from hoist to fly end.
+const FLAG_LEFT = 690.2;
+const FLAG_WIDTH = 63.855;
+const FLAG_STRIPS = 20;
+const FLAG_WAVE_SECONDS = 2.6;
+const FLAG_WAVELENGTH = FLAG_WIDTH / 1.35; // ≈ 1.35 ripples across the cloth
+const FLAG_MIN_AMPLITUDE = 0.35;
+const FLAG_MAX_AMPLITUDE = 3;
+
+const flagStripWidth = FLAG_WIDTH / FLAG_STRIPS;
+const flagPhaseStep = (2 * Math.PI * flagStripWidth) / FLAG_WAVELENGTH;
+const flagStripDelay = (flagStripWidth / FLAG_WAVELENGTH) * FLAG_WAVE_SECONDS;
+const radToDeg = 180 / Math.PI;
+const flagAmplitude = (index: number) => {
+  const progress = index / (FLAG_STRIPS - 1);
+  return (
+    FLAG_MIN_AMPLITUDE +
+    (FLAG_MAX_AMPLITUDE - FLAG_MIN_AMPLITUDE) * progress ** 2
+  );
+};
+
+const flagStrips = Array.from({ length: FLAG_STRIPS }, (_, i) => {
+  const amplitude = flagAmplitude(i);
+  const nextAmplitude = flagAmplitude(Math.min(i + 1, FLAG_STRIPS - 1));
+  // Offset of strip i+1 relative to strip i, as sin/cos coefficients → skewY
+  // in degrees per unit wave scalar.
+  const skewSin =
+    ((nextAmplitude * Math.cos(flagPhaseStep) - amplitude) / flagStripWidth) *
+    radToDeg;
+  const skewCos =
+    ((-nextAmplitude * Math.sin(flagPhaseStep)) / flagStripWidth) * radToDeg;
+  return {
+    index: i,
+    x: +(FLAG_LEFT + flagStripWidth * i).toFixed(3),
+    // +0.6px overlap so abutting clips can't leave hairline seams
+    width: +(flagStripWidth + 0.6).toFixed(3),
+    amplitude: +amplitude.toFixed(2),
+    skewSin: +skewSin.toFixed(2),
+    skewCos: +skewCos.toFixed(2),
+    delay: +(i * flagStripDelay - 2 * FLAG_WAVE_SECONDS).toFixed(2),
+  };
+});
 ---
 
 <div class="hero">
@@ -78,16 +126,101 @@ import heroBase from "../assets/img/hero-base-no-flag.png";
     sizes="(min-width: 888px) 840px, calc(100vw - 48px)"
     priority
   />
+
+  <!--
+    Flag layer (merged from the supplied Turkish flag cloth + pole, see
+    src/assets/img/flag.svg). The pole is static; the cloth is drawn once in
+    <defs> and re-rendered through 20 vertically-sliced strips, each shifted
+    and skewed by a phase-offset wave ("wave"/"coswave" registered scalars ×
+    per-strip amplitude × wind ramp), so a continuous ripple travels from
+    hoist to fly end and the cloth settles flat when the breeze stops.
+  -->
+  <svg class="flag" viewBox="0 0 1821 864" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="flag-folds" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#7a0a10" stop-opacity="0.3" />
+        <stop offset="0.12" stop-color="#7a0a10" stop-opacity="0.02" />
+        <stop offset="0.26" stop-color="#7a0a10" stop-opacity="0.2" />
+        <stop offset="0.42" stop-color="#7a0a10" stop-opacity="0.02" />
+        <stop offset="0.58" stop-color="#7a0a10" stop-opacity="0.24" />
+        <stop offset="0.72" stop-color="#7a0a10" stop-opacity="0.03" />
+        <stop offset="0.86" stop-color="#7a0a10" stop-opacity="0.18" />
+        <stop offset="1" stop-color="#7a0a10" stop-opacity="0.28" />
+      </linearGradient>
+      <g id="flag-cloth-shape">
+        <g transform="translate(690.2 174.285) scale(0.0007095)">
+          <path fill="#e30a17" d="m0-30000h90000v60000H0z" />
+          <path
+            fill="#fff"
+            d="m41750 0 13568-4408-8386 11541V-7133l8386 11541zm925 8021a15000 15000 0 1 1 0-16042 12000 12000 0 1 0 0 16042z"
+          />
+        </g>
+        <rect
+          x="690.2"
+          y="153"
+          width="63.855"
+          height="42.57"
+          fill="url(#flag-folds)"
+        />
+      </g>
+      {flagStrips.map((strip) => (
+        <clipPath id={`flag-strip-clip-${strip.index}`}>
+          <rect x={strip.x} y="110" width={strip.width} height="100" />
+        </clipPath>
+      ))}
+    </defs>
+    <g class="flag-pole">
+      <g transform="translate(685.8 147) scale(0.6923)">
+        <rect x="2" y="6" width="3" height="150" fill="#884A25" />
+        <circle cx="3.5" cy="3.5" r="3.5" fill="#884A25" />
+      </g>
+    </g>
+    <g class="flag-cloth">
+      {flagStrips.map((strip) => (
+        <g clip-path={`url(#flag-strip-clip-${strip.index})`}>
+          <use
+            class="flag-strip"
+            href="#flag-cloth-shape"
+            style={`--amp:${strip.amplitude};--skew-s:${strip.skewSin};--skew-c:${strip.skewCos};--delay:${strip.delay}s;transform-origin:${strip.x}px 0`}
+          />
+        </g>
+      ))}
+    </g>
+  </svg>
 </div>
 
 <style>
+  /* Registered so the wind ramp can be transitioned (flag) and so each
+     flag strip's wave scalar can be interpolated by its keyframes. */
+  @property --wind {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+
+  @property --wave {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  @property --coswave {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+  }
+
   /*
-   * Hero visual — layered scene: flat sky fill → cloud layer → base plate.
+   * Hero visual — layered scene: flat sky fill → cloud layer → base plate
+   * → flag layer.
    * Wider than the content column by 100px each side, never closer than
    * 24px to the viewport edge. `main` is full-bleed, so 100% here is the
    * viewport (minus scrollbar) — no vw units, no horizontal overflow.
    */
   .hero {
+    /* Touch default: ambient breeze — wind on, flag strips running. The
+       hover-capable media query below switches to paused-at-rest. */
+    --wind: 1;
     position: relative;
     isolation: isolate;
     width: min(calc(100% - 48px), calc(var(--content-width) + 200px));
@@ -127,6 +260,83 @@ import heroBase from "../assets/img/hero-base-no-flag.png";
     height: auto;
   }
 
+  /* Flag layer sits in front of the plate, below nothing else. */
+  .flag {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+  }
+
+  /*
+   * Flag wave: each strip translates by wave × amplitude and skews about its
+   * left edge by the neighbour's phase/amplitude difference (sin + cos
+   * terms), so adjacent strips share edges and the cloth keeps one continuous
+   * rippling outline. Both scalars and the amplitude are multiplied by the
+   * wind ramp: the cloth settles flat when the breeze stops and never snaps
+   * in/out of the wave.
+   */
+  .flag-strip {
+    transform-box: view-box;
+    transform: translateY(calc(var(--wave) * var(--amp) * var(--wind) * 1px))
+      skewY(
+        calc(
+          (var(--wave) * var(--skew-s) + var(--coswave) * var(--skew-c)) *
+            var(--wind) * 1deg
+        )
+      );
+    animation-name: flag-wave, flag-coswave;
+    animation-duration: 2.6s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-delay: var(--delay), var(--delay);
+  }
+
+  @keyframes flag-wave {
+    0% {
+      --wave: 0;
+    }
+
+    25% {
+      --wave: 1;
+    }
+
+    50% {
+      --wave: 0;
+    }
+
+    75% {
+      --wave: -1;
+    }
+
+    100% {
+      --wave: 0;
+    }
+  }
+
+  @keyframes flag-coswave {
+    0% {
+      --coswave: 1;
+    }
+
+    25% {
+      --coswave: 0;
+    }
+
+    50% {
+      --coswave: -1;
+    }
+
+    75% {
+      --coswave: 0;
+    }
+
+    100% {
+      --coswave: 1;
+    }
+  }
+
   /*
    * Ticker: the rigid 2500px belt translates by exactly one period
    * (0 → −2500px) at constant speed, then restarts — the duplicated set
@@ -148,19 +358,40 @@ import heroBase from "../assets/img/hero-base-no-flag.png";
     }
   }
 
-  /* Hover-capable pointers: paused at rest, ticker runs while hovering. */
+  /* Hover-capable pointers: paused at rest, ticker runs while hovering.
+     The wind ramp also gates the flag wave — fast gust in (0.6s), slow
+     settle out (1.8s). */
   @media (hover: hover) and (pointer: fine) {
-    .cloud-belt {
+    .hero {
+      --wind: 0;
+      transition: --wind 1.8s ease-out;
+    }
+
+    .hero:hover {
+      --wind: 1;
+      transition: --wind 0.6s ease-out;
+    }
+
+    .cloud-belt,
+    .flag-strip {
       animation-play-state: paused;
     }
 
-    .hero:hover .cloud-belt {
+    .hero:hover .cloud-belt,
+    .hero:hover .flag-strip {
       animation-play-state: running;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .cloud-belt {
+    .hero,
+    .hero:hover {
+      --wind: 0;
+      transition: none;
+    }
+
+    .cloud-belt,
+    .flag-strip {
       animation: none;
     }
   }
