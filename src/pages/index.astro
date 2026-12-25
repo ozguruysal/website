@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroVisual from "../components/HeroVisual.astro";
 
 // Years of experience, computed at build time from the career start year,
 // so the figure increments automatically on each rebuild.
@@ -10,6 +11,7 @@ const yearsOfExperience = new Date().getFullYear() - CAREER_START_YEAR;
 <BaseLayout
   description={`Senior Frontend Engineer with ${yearsOfExperience}+ years of experience in web development.`}
 >
+  <HeroVisual slot="hero" />
   <h1 class="visually-hidden">Özgür Uysal</h1>
   <p class="lead">
     I'm <strong>Özgür Uysal</strong>, a <strong>frontend engineer</strong> with{" "}
