@@ -131,11 +131,11 @@ import heroBase from "../assets/img/hero-base-no-flag.png";
    * Ticker: the rigid 2500px belt translates by exactly one period
    * (0 → −2500px) at constant speed, then restarts — the duplicated set
    * makes both endpoints identical, so the wrap is invisible. Resting at
-   * translateX(0) reproduces the original composition. 60s ≈ 42 px/s in
-   * scene units (~18 px/s on the rendered 840px-wide hero).
+   * translateX(0) reproduces the original composition. 75s ≈ 33 px/s in
+   * scene units (~15 px/s on the rendered 840px-wide hero).
    */
   .cloud-belt {
-    animation: cloud-ticker 60s linear infinite;
+    animation: cloud-ticker 75s linear infinite;
   }
 
   @keyframes cloud-ticker {
