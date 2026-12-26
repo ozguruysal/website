@@ -1,0 +1,26 @@
+name: Yearly rebuild
+
+# The "years of experience" figure is baked at build time, so rebuild the
+# static site once a year on Jan 1. 00:05 in Istanbul (UTC+3, no DST) is
+# 21:05 UTC on Dec 31. Requires the CF_PAGES_DEPLOY_HOOK repository secret
+# (a Cloudflare Pages deploy hook URL for the production branch).
+on:
+  schedule:
+    - cron: "5 21 31 12 *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages rebuild
+        env:
+          DEPLOY_HOOK: ${{ secrets.CF_PAGES_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "::error::CF_PAGES_DEPLOY_HOOK secret is not set"
+            exit 1
+          fi
+          curl -fsS -X POST "$DEPLOY_HOOK"

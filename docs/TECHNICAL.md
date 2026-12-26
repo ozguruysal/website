@@ -217,6 +217,7 @@ Use Cloudflare Pages with the existing GitHub repository.
 - Keep the existing production website untouched until the new implementation is ready.
 - Connect `ozguruys.al` to the new production deployment at launch.
 - Use Cloudflare Web Analytics after deployment.
+- Scheduled yearly rebuild: a GitHub Actions workflow (`.github/workflows/yearly-rebuild.yml`) runs on Jan 1 at 00:05 Istanbul time and POSTs to a Cloudflare Pages deploy hook stored as the `CF_PAGES_DEPLOY_HOOK` repository secret, so the build-time "years of experience" figure rolls over automatically.
 
 No Cloudflare Workers, backend services, or additional hosting infrastructure are required.
 
