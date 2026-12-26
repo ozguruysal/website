@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94 93" width="94" height="93" fill="none">
+  <!-- Single bougainvillea bloom (6 petals + peach heart), instanced into the
+       bouquet composition in HeroVisual.astro. Heart at (48.28, 44.17).
+       Palette sampled from master.webp: top petals catch the light, lower
+       petals fall into the dark crimson shadow tone. -->
+  <g id="flower-bloom">
+    <path d="M50.8948 49.9771C55.0039 31.999 10.3157 11.4526 6.20635 22.7532C6.14096 22.933 6.19484 23.1344 6.19228 23.3231C5.88658 45.8433 35.7828 50.4865 50.8948 49.9771Z" fill="#EE1950" />
+    <path d="M50.3381 0C82.6987 24.6557 49.3108 47.2567 49.3108 47.2567C38.0103 38.182 22.395 16.0262 50.3381 0Z" fill="#FA2D5C" />
+    <path d="M84.7541 22.0873C84.7541 22.0873 76.4328 56.0915 49.3115 48.2839C53.0099 17.0534 74.4809 17.8068 84.7541 22.0873Z" fill="#F62156" />
+    <path d="M94 57.0162C94 57.0162 79.3093 31.7442 51.3662 47.7703C63.2831 75.7134 84.7541 65.5772 94 57.0162Z" fill="#E9124A" />
+    <path d="M42.6336 92.9724C56.16 86.2948 77.5621 57.5299 50.8522 47.7703C25.9834 38.6835 36.4697 91.4314 42.6336 92.9724Z" fill="#D20E40" />
+    <path d="M3.29758 60.9063C15.2165 70.1525 50.4434 76.8262 47.5444 48.5372C44.8451 22.1983 1.98887 54.6889 3.29758 60.9063Z" fill="#C40B39" />
+    <circle cx="48.2841" cy="44.1747" r="5.1366" fill="#F5B171" />
+  </g>
+</svg>

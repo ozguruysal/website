@@ -50,6 +50,66 @@ const flagStrips = Array.from({ length: FLAG_STRIPS }, (_, i) => {
     delay: +(i * flagStripDelay - 2 * FLAG_WAVE_SECONDS).toFixed(2),
   };
 });
+
+// Bougainvillea bouquet (composed against the master.webp reference):
+// [centerX, centerY, scale] in scene coordinates. The bloom SVG is 94×93
+// with its heart at (48.28, 44.17); each bloom sways about a pivot below
+// its heart on a phase-staggered sine, gated by the shared wind ramp.
+const FLOWER_HEART_X = 48.28;
+const FLOWER_HEART_Y = 44.17;
+const FLOWER_VIEWBOX = 94;
+
+// Sizes are measured per bloom from the reference (Voronoi pink area around
+// each heart) and then nudged by a small pseudo-random ±5% jitter so the
+// spread stays within ~10% among the main blooms while the peripheral/edge
+// blooms stay naturally smaller (0.66–0.71).
+const BLOOMS: [number, number, number][] = [
+  [42, 498, 0.91],
+  [60, 527, 0.9],
+  [22, 552, 0.89],
+  [113, 540, 0.86],
+  [119, 577, 0.98],
+  [260, 596, 0.85],
+  [218, 604, 0.91],
+  [286, 610, 0.87],
+  [8, 612, 0.82],
+  [189, 636, 0.87],
+  [316, 648, 0.97],
+  [157, 652, 0.95],
+  [46, 657, 0.97],
+  [70, 683, 0.93],
+  [227, 685, 0.94],
+  [352, 693, 0.9],
+  [317, 716, 0.94],
+  [415, 724, 0.98],
+  [198, 732, 0.85],
+  [235, 741, 0.98],
+  [443, 762, 0.78],
+  [319, 786, 0.84],
+  [457, 790, 0.85],
+  [301, 815, 0.96],
+  [233, 828, 0.72],
+  [287, 859, 0.73],
+];
+
+const flowers = BLOOMS.map(([x, y, scale], i) => {
+  const rotation = (((i * 47) % 60) - 30) * 0.9;
+  const amplitude = +(1.1 + (((i * 29) % 10) / 10) * 0.9).toFixed(2);
+  const duration = +(3.1 + (((i * 13) % 10) / 10) * 1.2).toFixed(2);
+  const delay = +(-(((i * 17) % 10) / 10) * duration).toFixed(2);
+  return {
+    x,
+    y,
+    tx: +(x - FLOWER_HEART_X * scale).toFixed(2),
+    ty: +(y - FLOWER_HEART_Y * scale).toFixed(2),
+    scale,
+    rotation: +rotation.toFixed(1),
+    amplitude,
+    duration,
+    delay,
+    pivotY: +(y + FLOWER_VIEWBOX * scale * 0.35).toFixed(1),
+  };
+});
 ---
 
 <div class="hero">
@@ -187,6 +247,61 @@ const flagStrips = Array.from({ length: FLAG_STRIPS }, (_, i) => {
       ))}
     </g>
   </svg>
+
+  <!--
+    Bougainvillea layer: one bloom (src/assets/img/flower.svg) instanced into
+    a 26-bloom bouquet matching the master.webp composition. Each bloom gets
+    a static placement/rotation and sways ±1–2° about a point below its
+    heart on a staggered sine ("gust" registered scalar × wind ramp), so the
+    cluster moves like foliage in a light breeze and settles at rest.
+  -->
+  <svg
+    class="flowers"
+    viewBox="0 0 1821 864"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <g id="flower-bloom">
+        <path
+          d="M50.8948 49.9771C55.0039 31.999 10.3157 11.4526 6.20635 22.7532C6.14096 22.933 6.19484 23.1344 6.19228 23.3231C5.88658 45.8433 35.7828 50.4865 50.8948 49.9771Z"
+          fill="#EE1950"
+        />
+        <path
+          d="M50.3381 0C82.6987 24.6557 49.3108 47.2567 49.3108 47.2567C38.0103 38.182 22.395 16.0262 50.3381 0Z"
+          fill="#FA2D5C"
+        />
+        <path
+          d="M84.7541 22.0873C84.7541 22.0873 76.4328 56.0915 49.3115 48.2839C53.0099 17.0534 74.4809 17.8068 84.7541 22.0873Z"
+          fill="#F62156"
+        />
+        <path
+          d="M94 57.0162C94 57.0162 79.3093 31.7442 51.3662 47.7703C63.2831 75.7134 84.7541 65.5772 94 57.0162Z"
+          fill="#E9124A"
+        />
+        <path
+          d="M42.6336 92.9724C56.16 86.2948 77.5621 57.5299 50.8522 47.7703C25.9834 38.6835 36.4697 91.4314 42.6336 92.9724Z"
+          fill="#D20E40"
+        />
+        <path
+          d="M3.29758 60.9063C15.2165 70.1525 50.4434 76.8262 47.5444 48.5372C44.8451 22.1983 1.98887 54.6889 3.29758 60.9063Z"
+          fill="#C40B39"
+        />
+        <circle cx="48.2841" cy="44.1747" r="5.1366" fill="#F5B171" />
+      </g>
+    </defs>
+    {flowers.map((f) => (
+      <g
+        class="flower"
+        style={`--amp:${f.amplitude};--dur:${f.duration}s;--delay:${f.delay}s;transform-origin:${f.x}px ${f.pivotY}px`}
+      >
+        <use
+          href="#flower-bloom"
+          transform={`translate(${f.tx} ${f.ty}) scale(${f.scale}) rotate(${f.rotation} ${FLOWER_HEART_X} ${FLOWER_HEART_Y})`}
+        />
+      </g>
+    ))}
+  </svg>
 </div>
 
 <style>
@@ -205,6 +320,12 @@ const flagStrips = Array.from({ length: FLAG_STRIPS }, (_, i) => {
   }
 
   @property --coswave {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  @property --gust {
     syntax: "<number>";
     inherits: false;
     initial-value: 0;
@@ -269,6 +390,50 @@ const flagStrips = Array.from({ length: FLAG_STRIPS }, (_, i) => {
     width: 100%;
     height: 100%;
     z-index: 2;
+  }
+
+  /* Bougainvillea layer: same scene box, above the plate. */
+  .flowers {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+  }
+
+  /*
+   * Bloom sway: each flower rotates about its stem pivot (set inline as
+   * transform-origin) by gust × amplitude × wind, with staggered durations
+   * and negative delays so the cluster moves out of phase like foliage in a
+   * light breeze and settles flat when the wind stops.
+   */
+  .flower {
+    transform-box: view-box;
+    transform: rotate(calc(var(--gust) * var(--amp) * var(--wind) * 1deg));
+    animation: flower-sway var(--dur) ease-in-out infinite;
+    animation-delay: var(--delay);
+  }
+
+  @keyframes flower-sway {
+    0% {
+      --gust: 0;
+    }
+
+    25% {
+      --gust: 1;
+    }
+
+    50% {
+      --gust: 0;
+    }
+
+    75% {
+      --gust: -1;
+    }
+
+    100% {
+      --gust: 0;
+    }
   }
 
   /*
@@ -375,12 +540,14 @@ const flagStrips = Array.from({ length: FLAG_STRIPS }, (_, i) => {
     }
 
     .cloud-belt,
-    .flag-strip {
+    .flag-strip,
+    .flower {
       animation-play-state: paused;
     }
 
     .hero:hover .cloud-belt,
-    .hero:hover .flag-strip {
+    .hero:hover .flag-strip,
+    .hero:hover .flower {
       animation-play-state: running;
     }
   }
@@ -393,7 +560,8 @@ const flagStrips = Array.from({ length: FLAG_STRIPS }, (_, i) => {
     }
 
     .cloud-belt,
-    .flag-strip {
+    .flag-strip,
+    .flower {
       animation: none;
     }
   }
