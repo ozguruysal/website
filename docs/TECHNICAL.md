@@ -123,6 +123,7 @@ The actual font selection will be decided separately.
 - Use standard browser navigation for internal links.
 - Do not add third-party animation libraries.
 - Respect `prefers-reduced-motion` for any motion.
+- The staggered content load-in is pure CSS in `global.css` (animating direct children of `.container`), so all pages inherit it automatically.
 
 The initial release is a single content page and does not use page transitions. If future releases add pages (e.g., a blog), implement subtle transitions using native browser capabilities or Astro's built-in View Transitions support, choosing the approach that provides the best balance of simplicity, compatibility, and maintainability, with graceful fallbacks for unsupported browsers.
 

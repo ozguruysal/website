@@ -92,7 +92,7 @@ Avoid unnecessary visual elements and decorative treatments.
 
 ## 8. Page Transitions
 
-The initial release is a single content page and does not use page transitions. If future releases add pages (e.g., a blog), use native cross-document View Transitions.
+The initial release is a single content page and does not use page transitions. All pages do get a subtle staggered load-in of their content blocks (see below). If future releases add pages (e.g., a blog), use native cross-document View Transitions.
 
 The desired effect:
 - Subtle, elegant cross-fade.
@@ -103,6 +103,13 @@ The desired effect:
 - Provide graceful fallbacks in unsupported browsers.
 
 Fine-tune timing and movement during implementation.
+
+### Content load-in
+
+- Every page's top-level content blocks enter in sequence on load: a short rise (10px) and fade, 450ms each with a 70ms stagger, capped at 8 steps.
+- Applied once in global CSS to the shared content container, so future pages (e.g., blog posts) inherit it automatically without per-page markup.
+- Header, footer and the hero visual keep their own behaviour and are not staggered.
+- Purely visual: links and controls are usable immediately; disabled under `prefers-reduced-motion`.
 
 ## 9. Header
 
