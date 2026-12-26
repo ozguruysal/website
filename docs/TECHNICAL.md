@@ -54,7 +54,7 @@ public/
     └── ci.yml
 
 astro.config.mjs
-wrangler.jsonc
+wrangler.json
 package.json
 pnpm-lock.yaml
 tsconfig.json
@@ -212,7 +212,7 @@ Provide the following pnpm scripts:
 
 Use Cloudflare Workers with static assets (Cloudflare's recommended platform for new static sites; Pages is deprecated) with the existing GitHub repository.
 
-- `wrangler.jsonc` configures the static-site Worker: assets served from `./dist`, with `not_found_handling: "404-page"` so the custom 404 is served with a 404 status. No Worker script, adapter, or runtime SSR is needed.
+- `wrangler.json` configures the static-site Worker: assets served from `./dist`, with `not_found_handling: "404-page"` so the custom 404 is served with a 404 status. No Worker script, adapter, or runtime SSR is needed.
 - Connect the repository through Cloudflare's Git integration (Workers Builds).
 - Build command: `pnpm build`. Deploy command: `npx wrangler deploy`. Set `NODE_VERSION` to the version in `.nvmrc`.
 - The production branch deploys to the live Worker; the `rebuild` branch gets preview builds.
