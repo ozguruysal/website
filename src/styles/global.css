@@ -39,7 +39,7 @@ main {
 }
 
 header {
-  padding-block-start: var(--space-lg);
+  padding-block-start: var(--space-section);
 }
 
 footer {
