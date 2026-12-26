@@ -204,7 +204,7 @@ Provide the following pnpm scripts:
 - Pin the local Node.js version using `.nvmrc`.
 - Specify the supported Node.js version in `package.json` using `engines`.
 - Use pnpm for dependency management.
-- Pin the pnpm major version in `package.json` using the `packageManager` field.
+- Pin the exact pnpm version in `package.json` using the `packageManager` field.
 - Commit `pnpm-lock.yaml`.
 - Use the same Node.js version in GitHub Actions.
 
