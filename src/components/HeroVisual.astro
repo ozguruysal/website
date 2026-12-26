@@ -92,22 +92,84 @@ const BLOOMS: [number, number, number][] = [
   [287, 859, 0.73],
 ];
 
+// Branch clusters: blooms lean together about a shared low point on the
+// bush, so chunks of the bouquet move as one while every bloom still
+// flutters on its own. Assigned by nearest anchor.
+const CLUSTER_ANCHORS: Record<string, [number, number]> = {
+  topLeft: [55, 545],
+  leftMid: [85, 690],
+  centre: [215, 670],
+  bottom: [230, 810],
+  right: [340, 760],
+};
+
+const CLUSTER_TUNING: Record<
+  string,
+  { amp: number; duration: number; delay: number }
+> = {
+  topLeft: { amp: 0.85, duration: 6.2, delay: -1.3 },
+  leftMid: { amp: 0.85, duration: 5.6, delay: -3.4 },
+  centre: { amp: 1.1, duration: 6.8, delay: -2.1 },
+  bottom: { amp: 0.95, duration: 5.9, delay: -4.2 },
+  right: { amp: 1, duration: 6.4, delay: -0.6 },
+};
+
 const flowers = BLOOMS.map(([x, y, scale], i) => {
+  let cluster = "centre";
+  let nearest = Infinity;
+  for (const [name, [ax, ay]] of Object.entries(CLUSTER_ANCHORS)) {
+    const d = (ax - x) ** 2 + (ay - y) ** 2;
+    if (d < nearest) {
+      nearest = d;
+      cluster = name;
+    }
+  }
   const rotation = (((i * 47) % 60) - 30) * 0.9;
-  const amplitude = +(1.1 + (((i * 29) % 10) / 10) * 0.9).toFixed(2);
-  const duration = +(3.1 + (((i * 13) % 10) / 10) * 1.2).toFixed(2);
-  const delay = +(-(((i * 17) % 10) / 10) * duration).toFixed(2);
+  // Perspective depth: blooms lower in the frame sit closer to the viewer
+  // and get a little more swing than the ones at the top of the bush.
+  const depth = Math.min(1, Math.max(0, (y - 498) / (859 - 498)));
+  const depthFactor = 0.9 + 0.4 * depth;
+  // Peak rotation 2.0–4.7°, a small downwind push 0.5–1.7px; delays are
+  // phase-staggered and lagged by x so the gust sweeps left→right.
+  const amplitude = +(
+    (2.2 + (((i * 29) % 10) / 10) * 1.6) *
+    depthFactor
+  ).toFixed(2);
+  const push = +((0.6 + (((i * 11) % 10) / 10) * 0.8) * depthFactor).toFixed(2);
+  const duration = +(3.4 + (((i * 13) % 10) / 10) * 1.4).toFixed(2);
+  // Lag grows with x so a gust reaches the left side first and sweeps
+  // right, matching the flag's downwind direction. Kept in (−duration, 0]
+  // so blooms are already mid-cycle on the first hover frame.
+  const delay = +(-(
+    ((((i * 17) % 10) / 10) * duration + x * 0.004) %
+    duration
+  )).toFixed(2);
   return {
     x,
     y,
+    cluster,
     tx: +(x - FLOWER_HEART_X * scale).toFixed(2),
     ty: +(y - FLOWER_HEART_Y * scale).toFixed(2),
     scale,
     rotation: +rotation.toFixed(1),
     amplitude,
+    push,
     duration,
     delay,
-    pivotY: +(y + FLOWER_VIEWBOX * scale * 0.35).toFixed(1),
+    pivotY: +(y + FLOWER_VIEWBOX * scale * 0.42).toFixed(1),
+  };
+});
+
+const clusters = Object.entries(CLUSTER_ANCHORS).map(([name, [x, y]]) => {
+  const tuning = CLUSTER_TUNING[name];
+  return {
+    name,
+    anchorX: x,
+    anchorY: y,
+    amplitude: tuning.amp,
+    duration: tuning.duration,
+    delay: tuning.delay,
+    blooms: flowers.filter((f) => f.cluster === name),
   };
 });
 ---
@@ -290,15 +352,22 @@ const flowers = BLOOMS.map(([x, y, scale], i) => {
         <circle cx="48.2841" cy="44.1747" r="5.1366" fill="#F5B171" />
       </g>
     </defs>
-    {flowers.map((f) => (
+    {clusters.map((c) => (
       <g
-        class="flower"
-        style={`--amp:${f.amplitude};--dur:${f.duration}s;--delay:${f.delay}s;transform-origin:${f.x}px ${f.pivotY}px`}
+        class="flower-cluster"
+        style={`--amp:${c.amplitude};--dur:${c.duration}s;--delay:${c.delay}s;transform-origin:${c.anchorX}px ${c.anchorY}px`}
       >
-        <use
-          href="#flower-bloom"
-          transform={`translate(${f.tx} ${f.ty}) scale(${f.scale}) rotate(${f.rotation} ${FLOWER_HEART_X} ${FLOWER_HEART_Y})`}
-        />
+        {c.blooms.map((f) => (
+          <g
+            class="flower"
+            style={`--amp:${f.amplitude};--push:${f.push};--dur:${f.duration}s;--delay:${f.delay}s;transform-origin:${f.x}px ${f.pivotY}px`}
+          >
+            <use
+              href="#flower-bloom"
+              transform={`translate(${f.tx} ${f.ty}) scale(${f.scale}) rotate(${f.rotation} ${FLOWER_HEART_X} ${FLOWER_HEART_Y})`}
+            />
+          </g>
+        ))}
       </g>
     ))}
   </svg>
@@ -402,33 +471,57 @@ const flowers = BLOOMS.map(([x, y, scale], i) => {
   }
 
   /*
-   * Bloom sway: each flower rotates about its stem pivot (set inline as
-   * transform-origin) by gust × amplitude × wind, with staggered durations
-   * and negative delays so the cluster moves out of phase like foliage in a
-   * light breeze and settles flat when the wind stops.
+   * Breeze sway in two nested layers:
+   * - .flower-cluster: blooms on the same branch lean together about a point
+   *   low in the foliage (0.7–1.1°, 5.6–6.8s), so the bush moves as a few
+   *   masses rather than 26 independent windmills.
+   * - .flower: each bloom adds its own flutter about its stem pivot (2.0–
+   *   4.7°, 3.4–4.8s) plus a tiny downwind push, staggered and lagged with
+   *   x so the gust visibly sweeps left→right across the bouquet. Swing
+   *   grows with depth (y) — foreground blooms are closer and move more.
+   * Both ride on gust × amplitude × wind, so they settle flat when the
+   * breeze stops.
    */
-  .flower {
+  .flower-cluster {
     transform-box: view-box;
     transform: rotate(calc(var(--gust) * var(--amp) * var(--wind) * 1deg));
-    animation: flower-sway var(--dur) ease-in-out infinite;
+    animation: flower-gust var(--dur) ease-in-out infinite;
     animation-delay: var(--delay);
   }
 
-  @keyframes flower-sway {
+  .flower {
+    transform-box: view-box;
+    transform: translateX(calc(var(--gust) * var(--push) * var(--wind) * 1px))
+      rotate(calc(var(--gust) * var(--amp) * var(--wind) * 1deg));
+    animation: flower-gust var(--dur) ease-in-out infinite;
+    animation-delay: var(--delay);
+  }
+
+  /* Asymmetric gust: the bloom rides downwind, eases back through centre and
+     gives only a small rebound against the breeze before the next gust. */
+  @keyframes flower-gust {
     0% {
       --gust: 0;
     }
 
-    25% {
+    18% {
+      --gust: 0.85;
+    }
+
+    34% {
       --gust: 1;
     }
 
-    50% {
-      --gust: 0;
+    52% {
+      --gust: 0.3;
     }
 
-    75% {
-      --gust: -1;
+    70% {
+      --gust: -0.6;
+    }
+
+    86% {
+      --gust: -0.2;
     }
 
     100% {
@@ -506,22 +599,23 @@ const flowers = BLOOMS.map(([x, y, scale], i) => {
 
   /*
    * Ticker: the rigid 2500px belt translates by exactly one period
-   * (0 → −2500px) at constant speed, then restarts — the duplicated set
-   * makes both endpoints identical, so the wrap is invisible. Resting at
-   * translateX(0) reproduces the original composition. 75s ≈ 33 px/s in
-   * scene units (~15 px/s on the rendered 840px-wide hero).
+   * (−2500px → 0) at constant speed, then restarts — the duplicated set
+   * makes both endpoints identical, so the wrap is invisible. Direction is
+   * left → right, matching the wind that streams the flag toward its fly
+   * end; the belt is periodic, so the resting frame is unchanged. 110s ≈
+   * 23 px/s in scene units (~10 px/s on the rendered 840px-wide hero).
    */
   .cloud-belt {
-    animation: cloud-ticker 75s linear infinite;
+    animation: cloud-ticker 110s linear infinite;
   }
 
   @keyframes cloud-ticker {
     from {
-      transform: translateX(0);
+      transform: translateX(-2500px);
     }
 
     to {
-      transform: translateX(-2500px);
+      transform: translateX(0);
     }
   }
 
@@ -541,12 +635,14 @@ const flowers = BLOOMS.map(([x, y, scale], i) => {
 
     .cloud-belt,
     .flag-strip,
+    .flower-cluster,
     .flower {
       animation-play-state: paused;
     }
 
     .hero:hover .cloud-belt,
     .hero:hover .flag-strip,
+    .hero:hover .flower-cluster,
     .hero:hover .flower {
       animation-play-state: running;
     }
@@ -561,6 +657,7 @@ const flowers = BLOOMS.map(([x, y, scale], i) => {
 
     .cloud-belt,
     .flag-strip,
+    .flower-cluster,
     .flower {
       animation: none;
     }
