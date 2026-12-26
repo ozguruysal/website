@@ -604,6 +604,9 @@ const clusters = Object.entries(CLUSTER_ANCHORS).map(([name, [x, y]]) => {
    * left → right, matching the wind that streams the flag toward its fly
    * end; the belt is periodic, so the resting frame is unchanged. 110s ≈
    * 23 px/s in scene units (~10 px/s on the rendered 840px-wide hero).
+   * The hover pause below is the no-JS fallback; the inline script keeps
+   * the animation running and ramps its playbackRate instead, so the belt
+   * coasts to a stop on leave.
    */
   .cloud-belt {
     animation: cloud-ticker 110s linear infinite;
@@ -663,3 +666,44 @@ const clusters = Object.entries(CLUSTER_ANCHORS).map(([name, [x, y]]) => {
     }
   }
 </style>
+
+<script>
+  // Soft cloud stop (progressive enhancement). On hover-capable pointers the
+  // CSS pauses the belt at rest; with JS we keep the animation running and
+  // ramp its playbackRate instead — 0 → 1 on enter, 1 → 0 on leave — so the
+  // clouds coast to a stop like a macOS dynamic wallpaper instead of
+  // freezing mid-drift. Touch and reduced-motion keep their CSS behaviour.
+  const hero = document.querySelector<HTMLElement>(".hero");
+  const belt = hero?.querySelector<SVGElement>(".cloud-belt");
+  const hoverFine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (hero && belt && hoverFine.matches && !reducedMotion.matches) {
+    const animation = belt.getAnimations()[0];
+    if (animation) {
+      belt.style.animationPlayState = "running";
+      animation.playbackRate = 0;
+
+      let rate = 0;
+      let raf = 0;
+      const rampRate = (target: number, duration: number) => {
+        cancelAnimationFrame(raf);
+        const startRate = rate;
+        const start = performance.now();
+        const step = (now: number) => {
+          const t = Math.min(1, (now - start) / duration);
+          // Smoothstep: zero slope at both ends, so the belt eases into and
+          // out of motion without a visible jerk.
+          const eased = t * t * (3 - 2 * t);
+          rate = startRate + (target - startRate) * eased;
+          animation.playbackRate = rate;
+          if (t < 1) raf = requestAnimationFrame(step);
+        };
+        raf = requestAnimationFrame(step);
+      };
+
+      hero.addEventListener("mouseenter", () => rampRate(1, 500));
+      hero.addEventListener("mouseleave", () => rampRate(0, 1800));
+    }
+  }
+</script>
