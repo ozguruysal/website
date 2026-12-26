@@ -175,17 +175,6 @@ const clusters = Object.entries(CLUSTER_ANCHORS).map(([name, [x, y]]) => {
 ---
 
 <div class="hero">
-  <!--
-    Cloud belt re-homed from src/assets/img/clouds.svg into the scene's
-    1821×864 coordinate space (2× the original design scale). The belt is
-    one rigid 2500px-wide period — left, mid, right clouds plus an extra
-    mid cloud filling the gap before the next cycle — repeated once at
-    +2500px so the translate loop wraps with no visible seam. Because the
-    belt is rigid, cloud spacing never changes (no stacking) and the
-    densest gap is ≈302px, so clouds are always on the sky. Clouds sit
-    behind the plate: the transparent sky shows them while every opaque
-    structure (tower, houses, mountains, trees) occludes them.
-  -->
   <svg
     class="clouds"
     viewBox="0 0 1821 864"
@@ -249,14 +238,6 @@ const clusters = Object.entries(CLUSTER_ANCHORS).map(([name, [x, y]]) => {
     priority
   />
 
-  <!--
-    Flag layer (merged from the supplied Turkish flag cloth + pole, see
-    src/assets/img/flag.svg). The pole is static; the cloth is drawn once in
-    <defs> and re-rendered through 20 vertically-sliced strips, each shifted
-    and skewed by a phase-offset wave ("wave"/"coswave" registered scalars ×
-    per-strip amplitude × wind ramp), so a continuous ripple travels from
-    hoist to fly end and the cloth settles flat when the breeze stops.
-  -->
   <svg class="flag" viewBox="0 0 1821 864" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="flag-folds" x1="0" y1="0" x2="1" y2="0">
@@ -310,13 +291,6 @@ const clusters = Object.entries(CLUSTER_ANCHORS).map(([name, [x, y]]) => {
     </g>
   </svg>
 
-  <!--
-    Bougainvillea layer: one bloom (src/assets/img/flower.svg) instanced into
-    a 26-bloom bouquet matching the master.webp composition. Each bloom gets
-    a static placement/rotation and sways ±1–2° about a point below its
-    heart on a staggered sine ("gust" registered scalar × wind ramp), so the
-    cluster moves like foliage in a light breeze and settles at rest.
-  -->
   <svg
     class="flowers"
     viewBox="0 0 1821 864"
