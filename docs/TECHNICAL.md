@@ -51,7 +51,8 @@ public/
 
 .github/
 └── workflows/
-    └── ci.yml
+    ├── ci.yml
+    └── yearly-rebuild.yml
 
 astro.config.mjs
 wrangler.json
@@ -215,10 +216,9 @@ Use Cloudflare Workers with static assets (Cloudflare's recommended platform for
 - `wrangler.json` configures the static-site Worker: assets served from `./dist`, with `not_found_handling: "404-page"` so the custom 404 is served with a 404 status. No Worker script, adapter, or runtime SSR is needed.
 - Connect the repository through Cloudflare's Git integration (Workers Builds).
 - Build command: `pnpm build`. Deploy command: `npx wrangler deploy`. Set `NODE_VERSION` to the version in `.nvmrc`.
-- The production branch (`main`) deploys to the live Worker; other branches get preview builds.
-- Keep the existing production website untouched until the new implementation is ready.
-- Connect `ozguruys.al` to the Worker's custom domain at launch.
-- Use Cloudflare Web Analytics after deployment.
+- The production branch (`main`) deploys to the live Worker; other branches get preview builds. `main` is protected: changes land through pull requests, and merging triggers the deploy.
+- `ozguruys.al` is attached as the Worker's custom domain (apex); `www.ozguruys.al` redirects to the apex with a zone Redirect Rule.
+- Cloudflare Web Analytics uses the manual JS snippet in `BaseLayout.astro` — the zone's automatic beacon injection does not apply to Worker-served responses. The site itself is configured as "Enable with JS Snippet installation" in the dashboard.
 - Scheduled yearly rebuild: a GitHub Actions workflow (`.github/workflows/yearly-rebuild.yml`) runs on Jan 1 at 00:05 Istanbul time and POSTs to a Workers Builds deploy hook (Worker → Settings → Builds → Deploy Hooks) stored as the `CF_DEPLOY_HOOK` repository secret, so the build-time "years of experience" figure rolls over automatically.
 
 No backend services, databases, or additional hosting infrastructure are required.
