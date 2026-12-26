@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-Build a personal website for Özgür Uysal that presents his professional background, experience, and approach to frontend engineering.
+Build a personal website for Özgür Uysal that presents his professional background, experience, and approach to frontend development.
 
 The website should feel personal, clear, and thoughtfully designed, while primarily serving recruiters, hiring managers, engineering professionals, and developers discovering the site.
 
@@ -32,7 +32,7 @@ The homepage opens with a wide illustrated scene of Antalya's old town and marin
 
 ### Content
 
-I'm **Özgür Uysal**, a **frontend engineer** with **12+ years of experience** in web development.
+I'm **Özgür Uysal**, a **frontend developer** with **12+ years of experience** in web development.
 
 I started out combining design and frontend development, gradually shifting my focus towards software engineering.
 

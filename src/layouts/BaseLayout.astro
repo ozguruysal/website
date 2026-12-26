@@ -27,7 +27,7 @@ const { title, description, noindex = false } = Astro.props;
 const siteName = "Özgür Uysal";
 const fullTitle = title
   ? `${title} — ${siteName}`
-  : `${siteName} — Senior Frontend Engineer`;
+  : `${siteName} — Senior Frontend Developer`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 // TODO (og:image): add og:image / twitter:image once a 1200×630 social image
@@ -38,7 +38,7 @@ const structuredData = {
     {
       "@type": "Person",
       name: siteName,
-      jobTitle: "Senior Frontend Engineer",
+      jobTitle: "Senior Frontend Developer",
       url: "https://ozguruys.al",
       sameAs: [
         "https://www.linkedin.com/in/ozgur-uysal",

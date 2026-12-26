@@ -9,12 +9,12 @@ const yearsOfExperience = new Date().getFullYear() - CAREER_START_YEAR;
 ---
 
 <BaseLayout
-  description={`Senior Frontend Engineer with ${yearsOfExperience}+ years of experience in web development.`}
+  description={`Senior Frontend Developer with ${yearsOfExperience}+ years of experience in web development.`}
 >
   <HeroVisual slot="hero" />
   <h1 class="visually-hidden">Özgür Uysal</h1>
   <p class="lead">
-    I'm <strong>Özgür Uysal</strong>, a <strong>frontend engineer</strong> with{" "}
+    I'm <strong>Özgür Uysal</strong>, a <strong>frontend developer</strong> with{" "}
     <strong>{yearsOfExperience}+ years of experience</strong> in web
     development.
   </p>
@@ -85,6 +85,9 @@ const yearsOfExperience = new Date().getFullYear() - CAREER_START_YEAR;
     font-size: var(--text-lead);
     line-height: var(--leading-snug);
     margin-block-end: var(--space-md);
+    /* Even line lengths, so the bold "12+ years of experience" phrase is
+       not split after the number. */
+    text-wrap: balance;
   }
 
   /* Screen-reader-only heading: keeps the page's h1 semantics without

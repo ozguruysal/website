@@ -4,7 +4,7 @@
 
 This repository contains the source code for Özgür Uysal's personal developer website, hosted at `ozguruys.al`.
 
-The website presents Özgür as a Senior Frontend Engineer, introducing his professional background, experience, and approach to frontend engineering.
+The website presents Özgür as a Senior Frontend Developer, introducing his professional background, experience, and approach to frontend development.
 
 The initial release consists of a homepage, an About page, and a custom 404 page. A blog may be introduced in a future release.
 
