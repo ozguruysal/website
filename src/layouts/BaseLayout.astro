@@ -87,6 +87,14 @@ const structuredData = {
       type="application/ld+json"
       set:html={JSON.stringify(structuredData)}
     ></script>
+    <!-- Cloudflare Web Analytics: manual snippet because Worker responses bypass
+         the zone's automatic beacon injection. -->
+    <script
+      is:inline
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "f278ece5a24943898824c0a5fe71a12c"}'
+    ></script>
   </head>
   <body>
     <a href="#main" class="skip-link">
