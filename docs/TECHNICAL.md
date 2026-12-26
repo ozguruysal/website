@@ -215,7 +215,7 @@ Use Cloudflare Workers with static assets (Cloudflare's recommended platform for
 - `wrangler.json` configures the static-site Worker: assets served from `./dist`, with `not_found_handling: "404-page"` so the custom 404 is served with a 404 status. No Worker script, adapter, or runtime SSR is needed.
 - Connect the repository through Cloudflare's Git integration (Workers Builds).
 - Build command: `pnpm build`. Deploy command: `npx wrangler deploy`. Set `NODE_VERSION` to the version in `.nvmrc`.
-- The production branch deploys to the live Worker; the `rebuild` branch gets preview builds.
+- The production branch (`main`) deploys to the live Worker; other branches get preview builds.
 - Keep the existing production website untouched until the new implementation is ready.
 - Connect `ozguruys.al` to the Worker's custom domain at launch.
 - Use Cloudflare Web Analytics after deployment.
@@ -235,7 +235,7 @@ It should:
 - Run linting.
 - Run the production build.
 
-It runs on pushes to any branch and on pull requests targeting `master`.
+It runs on pushes to any branch and on pull requests targeting `main`.
 
 Keep the workflow focused on essential validation rather than introducing a complex CI pipeline.
 
