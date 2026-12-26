@@ -36,9 +36,9 @@ I'm **Özgür Uysal**, a **frontend developer** with **12+ years of experience**
 
 I started out combining design and frontend development, gradually shifting my focus towards software engineering.
 
-These days, my work revolves around frontend architecture, reusable components, and design systems. Most recently, I spent over three years at [Hygraph GmbH](https://hygraph.com) — first leading a design system from the ground up, then working on Hygraph Studio, where I focused on product features, performance, and UX.
+These days, my work revolves around frontend architecture, reusable components, and design systems. Previously, I spent over three years at [Hygraph GmbH](https://hygraph.com) — first leading a design system from the ground up, then working on Hygraph Studio, where I focused on product features, performance, and UX.
 
-I enjoy complex frontend problems, new technology, and finding practical solutions to everyday engineering challenges. Outside of work: gaming, experimenting with local AI models, and playing guitar. 🎸
+I enjoy complex frontend problems, new technology, and finding practical solutions to everyday engineering challenges. Outside of work, I enjoy gaming, experimenting with local AI models, and playing guitar. 🎸
 
 The page closes with a three-column row of profile links — LinkedIn, GitHub, and X (@_ozguruysal) — each with a brand icon on the left.
 
