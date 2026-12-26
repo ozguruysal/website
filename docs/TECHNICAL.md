@@ -8,7 +8,7 @@
 - **Styling:** Plain CSS.
 - **Package manager:** pnpm.
 - **Node.js:** 26.15.1 LTS.
-- **Deployment:** Cloudflare Pages.
+- **Deployment:** Cloudflare Workers with static assets.
 
 No React, other UI frameworks, CSS frameworks, or unnecessary runtime dependencies.
 
@@ -54,6 +54,7 @@ public/
     └── ci.yml
 
 astro.config.mjs
+wrangler.jsonc
 package.json
 pnpm-lock.yaml
 tsconfig.json
@@ -209,17 +210,18 @@ Provide the following pnpm scripts:
 
 ## 14. Deployment and Hosting
 
-Use Cloudflare Pages with the existing GitHub repository.
+Use Cloudflare Workers with static assets (Cloudflare's recommended platform for new static sites; Pages is deprecated) with the existing GitHub repository.
 
-- Connect the repository to Cloudflare Pages.
-- Use automatic deployments through the GitHub integration.
-- Deploy the `rebuild` branch to a preview environment.
+- `wrangler.jsonc` configures the static-site Worker: assets served from `./dist`, with `not_found_handling: "404-page"` so the custom 404 is served with a 404 status. No Worker script, adapter, or runtime SSR is needed.
+- Connect the repository through Cloudflare's Git integration (Workers Builds).
+- Build command: `pnpm build`. Deploy command: `npx wrangler deploy`. Set `NODE_VERSION` to the version in `.nvmrc`.
+- The production branch deploys to the live Worker; the `rebuild` branch gets preview builds.
 - Keep the existing production website untouched until the new implementation is ready.
-- Connect `ozguruys.al` to the new production deployment at launch.
+- Connect `ozguruys.al` to the Worker's custom domain at launch.
 - Use Cloudflare Web Analytics after deployment.
-- Scheduled yearly rebuild: a GitHub Actions workflow (`.github/workflows/yearly-rebuild.yml`) runs on Jan 1 at 00:05 Istanbul time and POSTs to a Cloudflare Pages deploy hook stored as the `CF_PAGES_DEPLOY_HOOK` repository secret, so the build-time "years of experience" figure rolls over automatically.
+- Scheduled yearly rebuild: a GitHub Actions workflow (`.github/workflows/yearly-rebuild.yml`) runs on Jan 1 at 00:05 Istanbul time and POSTs to a Workers Builds deploy hook (Worker → Settings → Builds → Deploy Hooks) stored as the `CF_DEPLOY_HOOK` repository secret, so the build-time "years of experience" figure rolls over automatically.
 
-No Cloudflare Workers, backend services, or additional hosting infrastructure are required.
+No backend services, databases, or additional hosting infrastructure are required.
 
 ## 15. Continuous Integration
 
