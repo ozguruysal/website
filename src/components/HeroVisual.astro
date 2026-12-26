@@ -426,6 +426,24 @@ const clusters = Object.entries(CLUSTER_ANCHORS).map(([name, [x, y]]) => {
     object-fit: cover;
   }
 
+  /*
+   * Nothing floats over the bare sky: the inline SVG layers stay hidden
+   * until the base plate has loaded and decoded (the script below adds
+   * .is-ready to .hero), then fade in together.
+   */
+  .clouds,
+  .flag,
+  .flowers {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .hero.is-ready .clouds,
+  .hero.is-ready .flag,
+  .hero.is-ready .flowers {
+    opacity: 1;
+  }
+
   /* Flag layer sits in front of the plate, below nothing else. */
   .flag {
     position: absolute;
@@ -638,8 +656,24 @@ const clusters = Object.entries(CLUSTER_ANCHORS).map(([name, [x, y]]) => {
     .flower {
       animation: none;
     }
+
+    .clouds,
+    .flag,
+    .flowers {
+      transition: none;
+    }
   }
 </style>
+
+<noscript>
+  <style is:inline>
+    .hero .clouds,
+    .hero .flag,
+    .hero .flowers {
+      opacity: 1 !important;
+    }
+  </style>
+</noscript>
 
 <script>
   // Soft cloud stop (progressive enhancement). On hover-capable pointers the
@@ -648,6 +682,30 @@ const clusters = Object.entries(CLUSTER_ANCHORS).map(([name, [x, y]]) => {
   // clouds coast to a stop like a macOS dynamic wallpaper instead of
   // freezing mid-drift. Touch and reduced-motion keep their CSS behaviour.
   const hero = document.querySelector<HTMLElement>(".hero");
+
+  // Reveal the SVG layers once the base plate is ready to paint. If the
+  // image is already complete (cache hit), decode() still resolves once it
+  // is safe to show, so the layers never flash ahead of the plate.
+  const plate = hero?.querySelector<HTMLImageElement>("picture img");
+
+  if (hero && plate) {
+    const reveal = () => hero.classList.add("is-ready");
+    const settle = () => {
+      if (typeof plate.decode === "function") {
+        plate.decode().then(reveal, reveal);
+      } else {
+        reveal();
+      }
+    };
+
+    if (plate.complete) {
+      settle();
+    } else {
+      plate.addEventListener("load", settle, { once: true });
+      plate.addEventListener("error", reveal, { once: true });
+    }
+  }
+
   const belt = hero?.querySelector<SVGElement>(".cloud-belt");
   const hoverFine = window.matchMedia("(hover: hover) and (pointer: fine)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
