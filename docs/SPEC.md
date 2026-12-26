@@ -20,6 +20,16 @@ A blog may be introduced in the future but is outside the scope of the first ite
 
 The homepage should provide a concise introduction, a summary of the professional background, and links to the most relevant profiles.
 
+### Hero visual
+
+The homepage opens with a wide illustrated scene of Antalya's old town and marina: a flat sky fill, drifting clouds, a base plate illustration, a waving Turkish flag and a bougainvillea bouquet.
+
+- The scene is deliberately wider than the 640px content column (100px each side) and has rounded corners.
+- Clouds, flag and flowers animate subtly on hover for pointers that support hover (touch devices animate continuously).
+- Cloud drift eases in on hover and coasts to a stop on mouse leave; the flag and flowers settle with it.
+- The scene reserves its final aspect ratio, keeps only the sky fill until the base plate has loaded, then fades the illustration layers in together.
+- Motion is disabled under `prefers-reduced-motion: reduce`.
+
 ### Content
 
 I'm **Özgür Uysal**, a **frontend engineer** with **12+ years of experience** in web development.

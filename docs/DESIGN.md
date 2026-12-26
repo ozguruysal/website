@@ -19,6 +19,7 @@ Avoid unnecessary visual elements and decorative treatments.
 - Strictly monochrome palette using shades of black, white, and grey.
 - No accent colors.
 - Use CSS `oklch()` for all color definitions.
+- Exception: the hero illustration (see §11) carries its own sky, flag and flower colours; those are fixed artwork values kept inside `HeroVisual.astro` rather than semantic tokens.
 - Use fully semantic CSS custom property names based on purpose, not appearance or raw values.
 - Do not copy token names or implementation details from external references.
 - Structure the tokens so a light theme can be introduced in a future release without changing component styles.
@@ -40,6 +41,7 @@ Avoid unnecessary visual elements and decorative treatments.
 - Center the content column horizontally in the viewport.
 - Keep text left-aligned.
 - Header, main content, and footer must share the same centered container.
+- Exception: the homepage hero visual (see §11) extends 100px wider than the content column on each side, capped by the mobile gutter, with rounded corners (24px, 32px at wider viewports).
 - Use responsive horizontal padding.
 - Mobile horizontal padding: **24px**.
 - Maintain consistent alignment across all pages.
@@ -125,13 +127,20 @@ Fine-tune timing and movement during implementation.
 ## 11. Imagery and Decoration
 
 - No personal photographs.
-- No illustrations.
-- No decorative graphics.
+- No decorative graphics outside the hero visual.
 - No unnecessary icons — brand icons on the profile link row are functional identifiers, not decoration.
 - Hairline separators are structural, not decorative.
-- No gradients or decorative visual effects.
+- No gradients or decorative visual effects outside the hero visual.
 
 The design should rely on typography, spacing, alignment, and subtle interactions.
+
+### Hero visual
+
+- The hero is the single deliberate exception to the monochrome, illustration-free rules: a flat sky fill, clouds, the city base plate, a waving Turkish flag and a bougainvillea bouquet.
+- It keeps the site's layout language: same centered container alignment, same responsive gutter, rounded corners.
+- Motion stays subtle: slow cloud drift, a light flag wave and small flower flutters, all with wind moving left to right.
+- The scene shows only its sky fill until the illustration has loaded, then fades in together.
+- Respect `prefers-reduced-motion`.
 
 ## 12. Responsive Design
 

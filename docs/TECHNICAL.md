@@ -19,9 +19,20 @@ Use the following initial structure:
 ```text
 src/
 ├── assets/
+│   ├── fonts/
+│   │   ├── manrope-latin.woff2
+│   │   ├── manrope-latin-ext.woff2
+│   │   └── OFL.txt
+│   └── img/
+│       ├── hero-base.png
+│       ├── clouds.svg
+│       ├── flag.svg
+│       ├── flower.svg
+│       └── master.webp (hero reference artwork, not served)
 ├── components/
 │   ├── Header.astro
-│   └── Footer.astro
+│   ├── Footer.astro
+│   └── HeroVisual.astro
 ├── layouts/
 │   └── BaseLayout.astro
 ├── pages/
@@ -37,6 +48,10 @@ public/
 ├── favicon.svg
 ├── robots.txt
 └── ...
+
+.github/
+└── workflows/
+    └── ci.yml
 
 astro.config.mjs
 package.json
@@ -68,6 +83,13 @@ Components should remain directly under `src/components/` until there is a genui
 - No database, backend, or API layer.
 - Avoid client-side JavaScript unless a specific requirement justifies it.
 - Prefer native browser capabilities and progressive enhancement.
+
+The only client-side JavaScript is the small inline script in `HeroVisual.astro`, which exists for two requirements CSS cannot express:
+
+- Easing the cloud drift's playback rate to a soft stop on mouse leave (via the Web Animations API).
+- Revealing the illustration layers once the base plate image has loaded and decoded.
+
+Both degrade gracefully: without JavaScript the cloud animation still runs on hover via CSS and a `<noscript>` style keeps the scene visible; touch and reduced-motion behaviour is CSS-only.
 
 ## 5. CSS Architecture
 
@@ -223,6 +245,8 @@ Support the latest versions of:
 - Edge
 
 Use progressive enhancement for newer browser capabilities, including View Transitions, and provide appropriate fallbacks where necessary.
+
+The hero visual relies on CSS `@property` registered custom properties, `img.decode()` and the Web Animations API; missing support degrades to static artwork or simple CSS animation rather than breaking the scene.
 
 ## 17. Accessibility
 
