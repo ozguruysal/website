@@ -17,3 +17,5 @@ Built with [Astro](https://astro.build), TypeScript, and plain CSS. The project 
 | `build`   | Generate the production site.         |
 | `preview` | Preview the production build locally. |
 | `check`   | Run Astro and TypeScript checks.      |
+| `lint`    | Run ESLint.                           |
+| `format`  | Format files with Prettier.           |
